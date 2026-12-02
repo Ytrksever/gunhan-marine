@@ -49,7 +49,7 @@ BIZ_LD = {
   "description": INDEX_DESC, "image": DOMAIN + "/images/og-gunhan-marine.jpg", "logo": DOMAIN + "/icon-512.png",
   "telephone": "+905310291284", "email": "info@gunhanmarine.com",
   "address": {"@type": "PostalAddress", "addressLocality": "Adana", "addressCountry": "TR"},
-  "areaServed": {"@type": "Country", "name": "Türkiye"},
+  "areaServed": [{"@type": "Country", "name": "Türkiye"}] + [{"@type": "AdministrativeArea", "name": c} for c in ("Adana", "Mersin", "Hatay", "Muğla", "Antalya", "İstanbul")] + [{"@type": "City", "name": c} for c in ("Bodrum", "Alanya")],
   "founder": {"@id": FOUNDER}, "knowsLanguage": ["tr", "en", "ru", "ar"],
   "slogan": "Sorunun köküne ineriz.",
 }
