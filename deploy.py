@@ -315,7 +315,7 @@ open(f'{OUT}/_headers', 'w').write('''/*
 /robots.txt
   Content-Type: text/plain; charset=utf-8
 ''')
-open(f'{OUT}/_redirects', 'w').write('# eski adres -> yeni adres\n/blog/kurban-anot-cinko-nedir-ne-zaman-degistirilir.html  /blog/tutya-cinko-nedir-ne-zaman-degistirilir.html  301\n/hizmetler/travel-lift-tersane-ekipmanlari.html  /  301\n')
+open(f'{OUT}/_redirects', 'w').write('# eski adres -> yeni adres\n/blog/kurban-anot-cinko-nedir-ne-zaman-degistirilir.html  /blog/tutya-cinko-nedir-ne-zaman-degistirilir.html  301\n/blog/kurban-anot-cinko-nedir-ne-zaman-degistirilir  /blog/tutya-cinko-nedir-ne-zaman-degistirilir  301\n/hizmetler/travel-lift-tersane-ekipmanlari.html  /404.html  410\n/hizmetler/travel-lift-tersane-ekipmanlari  /404.html  410\n/about-us  /hakkimizda  301\n/accessibility-statement  /404.html  410\n')
 if os.path.exists(f'{OUT}/files.json'): os.remove(f'{OUT}/files.json')
 open('indexnow_urls.json', 'w').write(json.dumps({"host": DOMAIN.split('//')[1], "key": KEY, "keyLocation": f"{DOMAIN}/{KEY}.txt", "urlList": [U(l, r) for r, _ in sitemap_items for l in LANGS]}, indent=1))
 # Netlify .html adreslerini uzantısız adrese yönlendirir; kanonik, hreflang, site haritası ve veri adreslerini buna uyduruyoruz.
