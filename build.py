@@ -647,7 +647,7 @@ for letter, i in zip('abcdef', range(6)):
     w, h = dims('images/tile-%s.jpg' % SLUGS[i])
     tag = '<article class="tile t-%s reveal">' % letter
     assert tag in index, tag
-    index = index.replace(tag, tag + '\n          <div class="tile-media"><img class="tile-img" src="images/tile-%s.jpg" alt="%s" width="%d" height="%d" decoding="async"></div>' % (SLUGS[i], qesc(ALT[i]), w, h), 1)
+    index = index.replace(tag, tag + '\n          <div class="tile-media"><img class="tile-img" src="images/tile-%s.jpg" alt="%s" width="%d" height="%d" loading="lazy" decoding="async"></div>' % (SLUGS[i], qesc(ALT[i]), w, h), 1)
 
 VALUES = [
     ('<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', 'Yerinde servis', 'Ekip ve ekipman teknenizin bulunduğu yere gelir. Teknenizi taşımanız gerekmez.'),
@@ -820,7 +820,7 @@ CONSENT_JS = r"""(function () {
 def assemble_index():
     head = ('<title>Günhan Marine</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n'
             '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">\n')
+            '<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel=\'stylesheet\'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>\n')
     return (head + INIT_JS + '\n<style>' + css + EXTRA_CSS + '</style>\n<div data-root="" id="gm-root" hidden></div>\n' + SKIP + index.replace('<main id="top">', '<main id="top" tabindex="-1">', 1)
             + '\n<script>' + COMMON_JS + '</script>\n<script>\n' + js + '\n</script>\n<script>' + CONSENT_JS + '</script>\n')
 open(OUT + '/index.html', 'w', encoding='utf-8').write(assemble_index())
@@ -835,7 +835,7 @@ HEAD = ('<!doctype html><html lang="tr"><head><meta charset="utf-8">'
         '<meta name="claude:viewport-fit-sides" content="cover">'
         '<title>@@TITLE@@</title>'
         '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">'
+        '<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel=\'stylesheet\'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>'
         '<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}'
         + css + EXTRA_CSS + '</style>' + INIT_JS + '</head>')
 

@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <style>
 /* Düzen: gece köprüsü (bridge) teması. Koyu lacivert zemin, canlı dalga konturları, dönen radar; aşağıda bento hizmet panelleri ve scroll ile ilerleyen süreç hattı. Tek tema bilinçli seçim. */
 :root {
@@ -190,7 +190,7 @@ nav.main a:hover { color: var(--ink); background: rgba(255,255,255,.06); }
 .steps { position: relative; display: grid; gap: 2.75rem; padding-left: 4rem; }
 .rail { position: absolute; left: 19px; top: 8px; bottom: 8px; width: 2px; background: var(--line); border-radius: 2px; }
 .rail i { display: block; width: 100%; height: 100%; border-radius: 2px; background: linear-gradient(var(--accent), var(--teal)); transform-origin: top; transform: scaleY(var(--p, 1)); }
-.step { position: relative; opacity: .42; transition: opacity 400ms ease-out; }
+.step { position: relative; opacity: 1; transition: opacity 400ms ease-out; }
 .step.on { opacity: 1; }
 .step .dot { position: absolute; left: -4rem; top: 0; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-family: var(--mono); font-size: .75rem; letter-spacing: .04em; color: var(--muted); background: var(--bg); border: 1px solid var(--line); transition: background-color 300ms ease-out, color 300ms ease-out, border-color 300ms ease-out; }
 .step.on .dot { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
@@ -268,7 +268,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
-    @keyframes reveal { from { opacity: .15; transform: translateY(36px) scale(.985); } to { opacity: 1; transform: none; } }
+    @keyframes reveal { from { transform: translateY(36px) scale(.985); } to { opacity: 1; transform: none; } }
   }
 }
 @media (prefers-reduced-motion: reduce) {
