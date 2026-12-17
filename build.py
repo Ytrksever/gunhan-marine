@@ -589,7 +589,8 @@ def patch_form(js):
     if RECAPTCHA_KEY:
         js = js.replace("  var form = $('#talep-form'), sendBtn = $('#send');", "  var form = $('#talep-form'), sendBtn = $('#send');\n"
           "  window.gmRecapLoad = function () { var el = document.getElementById('recap'); if (el && window.grecaptcha) window.__gmRecap = window.grecaptcha.render(el, { sitekey: '%s' }); };\n"
-          "  var rs = document.createElement('script'); rs.src = 'https://www.google.com/recaptcha/api.js?render=explicit&onload=gmRecapLoad&hl=' + (document.documentElement.lang || 'tr'); rs.async = true; document.head.appendChild(rs);" % RECAPTCHA_KEY, 1)
+          "  var rsDone = false; function loadRecap() { if (rsDone) return; rsDone = true; var rs = document.createElement('script'); rs.src = 'https://www.google.com/recaptcha/api.js?render=explicit&onload=gmRecapLoad&hl=' + (document.documentElement.lang || 'tr'); rs.async = true; document.head.appendChild(rs); }\n"
+          "  if (form && 'IntersectionObserver' in window) { var rio = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { rio.disconnect(); loadRecap(); } }, { rootMargin: '600px' }); rio.observe(form); form.addEventListener('focusin', loadRecap); form.addEventListener('pointerdown', loadRecap); } else { loadRecap(); }" % RECAPTCHA_KEY, 1)
     return js
 SUB_JS = patch_form(SUB_JS)
 
