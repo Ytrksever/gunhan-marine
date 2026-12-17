@@ -934,7 +934,7 @@ priv_body = (header('', 'x') +
     '<p class="lead">Bu sayfa, Günhan Marine web sitesinde hangi verileri hangi amaçla işlediğimizi ve çerez tercihlerinizi nasıl yönetebileceğinizi özetler.</p>'
     '<h2>Hangi verileri topluyoruz</h2>'
     '<p>İletişim formunu doldurduğunuzda adınızı, iletişim bilgilerinizi, tekne bilgilerinizi ve mesajınızı alırız. Bu bilgileri yalnızca talebinize dönüş yapmak ve hizmeti planlamak için kullanırız; üçüncü kişilere satmaz, reklam amacıyla paylaşmayız.</p>'
-    '<p>Form, istenmeyen iletileri engellemek için Google reCAPTCHA kullanır. Bu hizmet Google’ın kendi gizlilik politikasına tabidir.</p>'
+    '<p>Form, istenmeyen iletileri engellemek için gizli bir tuzak alanı ve barındırma hizmetimizin spam filtresini kullanır.</p>'
     '<h2>Analiz çerezleri</h2>'
     '<p>Analiz çerezleri yalnızca “Kabul et” dediğinizde yüklenir. Reddederseniz ya da hiç seçim yapmazsanız hiçbir analiz aracı çalışmaz ve siteyi aynı şekilde kullanabilirsiniz. Şu anda kullanılan araçlar:</p>'
     '<ul>' + _tools + '</ul>'

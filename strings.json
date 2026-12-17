@@ -2474,5 +2474,8 @@
 },
 {
 "k": "Site haritası"
+},
+{
+"k": "Form, istenmeyen iletileri engellemek için gizli bir tuzak alanı ve barındırma hizmetimizin spam filtresini kullanır."
 }
 ]
