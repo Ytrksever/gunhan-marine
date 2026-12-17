@@ -1,7 +1,7 @@
 name: Haftalık blog yayını
 on:
   schedule:
-    - cron: '23 5 * * *'   # her gün 08:23 (Türkiye saati)
+    - cron: '5 21 * * *'   # her gün 00:05 (Türkiye saati), GitHub gecikmesine karşı gece saati
   workflow_dispatch: {}
 jobs:
   yayinla:
