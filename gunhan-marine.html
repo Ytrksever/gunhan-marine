@@ -718,18 +718,21 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   }
   function resizeAll() { sizeWaves(); sizeRadar(); if (reduce) { drawWaves(0); drawRadar(0, true); } }
   window.addEventListener('resize', resizeAll);
-  resizeAll();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (reduce) drawRadar(0, true); });
-  if (!reduce) {
-    raf = requestAnimationFrame(frame);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) {
-        heroVisible = es[0].isIntersecting;
-        if (heroVisible && !raf) raf = requestAnimationFrame(frame);
-      }, { threshold: 0 }).observe(hero);
+  function boot() {
+    resizeAll();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (reduce) drawRadar(0, true); });
+    if (!reduce) {
+      raf = requestAnimationFrame(frame);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) {
+          heroVisible = es[0].isIntersecting;
+          if (heroVisible && !raf) raf = requestAnimationFrame(frame);
+        }, { threshold: 0 }).observe(hero);
+      }
+      document.addEventListener('visibilitychange', function () { if (!document.hidden && heroVisible && !raf) raf = requestAnimationFrame(frame); });
     }
-    document.addEventListener('visibilitychange', function () { if (!document.hidden && heroVisible && !raf) raf = requestAnimationFrame(frame); });
   }
+  requestAnimationFrame(function () { setTimeout(boot, 0); });
 
   /* ---------- Kaydırma: ilerleme çubuğu, süreç hattı, WhatsApp düğmesi ---------- */
   var progress = $('#progress'), fab = $('#fab'), steps = $('#steps'), rail = $('#rail');

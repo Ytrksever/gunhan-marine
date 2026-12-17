@@ -645,10 +645,10 @@ def tile_patch(m):
 index, nsub = re.subn(r'<button class="btn btn-ghost btn-sm go" type="button" data-service="([^"]+)">Talep et <span class="arrow" aria-hidden="true">→</span></button>', tile_patch, index)
 assert nsub == 6, nsub
 for letter, i in zip('abcdef', range(6)):
-    w, h = dims('images/tile-%s.jpg' % SLUGS[i])
+    w, h = dims('images/tile-%s.webp' % SLUGS[i])
     tag = '<article class="tile t-%s reveal">' % letter
     assert tag in index, tag
-    index = index.replace(tag, tag + '\n          <div class="tile-media"><img class="tile-img" src="images/tile-%s.jpg" alt="%s" width="%d" height="%d" loading="lazy" decoding="async"></div>' % (SLUGS[i], qesc(ALT[i]), w, h), 1)
+    index = index.replace(tag, tag + '\n          <div class="tile-media"><img class="tile-img" src="images/tile-%s.webp" alt="%s" width="%d" height="%d" loading="lazy" decoding="async"></div>' % (SLUGS[i], qesc(ALT[i]), w, h), 1)
 
 VALUES = [
     ('<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', 'Yerinde servis', 'Ekip ve ekipman teknenizin bulunduğu yere gelir. Teknenizi taşımanız gerekmez.'),
