@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <style>
-/* Düzen: gece köprüsü (bridge) teması. Koyu lacivert zemin, canlı dalga konturları, dönen radar; aşağıda bento hizmet panelleri ve scroll ile ilerleyen süreç hattı. Tek tema bilinçli seçim. */
+/* Düzen: gece köprüsü (bridge) teması. Koyu lacivert zemin, gerçek saha fotoğrafları; aşağıda bento hizmet panelleri ve scroll ile ilerleyen süreç hattı. Tek tema bilinçli seçim. */
 :root {
   color-scheme: dark;
   --bg: #07131f;
@@ -85,52 +85,33 @@ nav.main a { text-decoration: none; font-weight: 500; font-size: .9375rem; color
 nav.main a:hover { color: var(--ink); background: rgba(255,255,255,.06); }
 @media (min-width: 900px) { nav.main { display: flex; } }
 
-/* Kahraman */
-.hero {
-  position: relative; isolation: isolate; overflow: clip;
-  background:
-    radial-gradient(900px 520px at 88% -5%, rgba(79,214,224,.2), transparent 62%),
-    radial-gradient(700px 500px at -5% 105%, rgba(215,213,33,.07), transparent 60%),
-    var(--bg);
-}
-#waves { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+/* Kahraman: düz zemin, gerçek saha fotoğrafları */
+.hero { position: relative; isolation: isolate; overflow: clip; background: #07131f; }
 .hero .wrap { display: grid; gap: 3rem; padding-block: 3.5rem 5rem; }
-.hero h1 { font-size: clamp(3.4rem, 12vw, 6.9rem); line-height: .93; letter-spacing: -.045em; margin-top: 1.25rem; font-weight: 800; }
+.hero h1 { font-size: clamp(3.2rem, 11vw, 6.4rem); line-height: .95; letter-spacing: -.04em; margin-top: 1.25rem; font-weight: 800; }
 .hero h1 .line { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
-.hero h1 .w { display: inline-block; animation: rise 1000ms var(--ease) both; }
-.hero h1 .line:nth-child(2) .w { animation-delay: 110ms; }
-.hero h1 .line:nth-child(3) .w { animation-delay: 220ms; }
-@keyframes rise { from { transform: translateY(108%) rotate(3deg); } to { transform: none; } }
-.water {
-  color: transparent; -webkit-background-clip: text; background-clip: text;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='40' viewBox='0 0 160 40'%3E%3Cpath d='M0 20 Q20 2 40 20 T80 20 T120 20 T160 20' fill='none' stroke='rgba(255,255,255,.7)' stroke-width='2.5'/%3E%3C/svg%3E"),
-    linear-gradient(90deg, #4fd6e0, #d7d521, #4fd6e0);
-  background-repeat: repeat-x, repeat-x;
-  background-size: 160px 44px, 640px 100%;
-  background-position: 0 62%, 0 0;
-  animation: rise 1000ms var(--ease) 110ms both, drift 7s linear infinite;
-}
-@keyframes drift { to { background-position: -160px 62%, -640px 0; } }
-.hero .lead { margin-top: 1.75rem; max-width: 33rem; font-size: 1.1875rem; color: var(--muted); animation: fade 900ms var(--ease) 450ms both; }
+.hero h1 .w { display: inline-block; animation: rise 800ms var(--ease) both; }
+.hero h1 .line:nth-child(2) .w { animation-delay: 90ms; }
+.hero h1 .line:nth-child(3) .w { animation-delay: 180ms; }
+@keyframes rise { from { transform: translateY(108%); } to { transform: none; } }
+.hl { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .07em; text-underline-offset: .12em; text-decoration-skip-ink: none; }
+.hero .lead { margin-top: 1.75rem; max-width: 33rem; font-size: 1.1875rem; color: var(--muted); animation: fade 800ms var(--ease) 350ms both; }
 .hero .lead strong { color: var(--ink); font-weight: 500; }
-.hero .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; animation: fade 900ms var(--ease) 600ms both; }
-.hero .eyebrow { animation: fade 900ms var(--ease) both; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; animation: fade 800ms var(--ease) 450ms both; }
+.hero .eyebrow { animation: fade 800ms var(--ease) both; }
 @keyframes fade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
-/* Radar paneli */
-.radar-card { position: relative; align-self: center; border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(180deg, rgba(13,33,51,.78), rgba(7,19,31,.72)); backdrop-filter: blur(10px); min-width: 0; overflow: hidden; animation: fade 1000ms var(--ease) 350ms both; box-shadow: 0 30px 80px -30px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.06); }
-.radar-head { display: flex; justify-content: space-between; gap: 1rem; padding: .85rem 1.1rem; border-bottom: 1px solid var(--line); color: var(--muted); }
-.radar-head .live { display: inline-flex; align-items: center; gap: .5rem; color: var(--teal); }
-.radar-head .live i { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); animation: pulse 1.8s ease-in-out infinite; }
-@keyframes pulse { 0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(79,214,224,.6); } 50% { opacity: .5; box-shadow: 0 0 0 7px rgba(79,214,224,0); } }
-#radar { display: block; width: min(100%, 470px); aspect-ratio: 1; margin-inline: auto; }
-.radar-foot { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line); }
-.radar-foot div { padding: .8rem 1.1rem; border-left: 1px solid var(--line); min-width: 0; }
-.radar-foot div:first-child { border-left: 0; }
-.radar-foot b { display: block; font-family: var(--display); font-size: 1.25rem; letter-spacing: -.02em; }
-.radar-foot span { color: var(--muted); font-family: var(--mono); font-size: .6875rem; letter-spacing: .08em; text-transform: uppercase; }
-@media (min-width: 960px) { .hero .wrap { grid-template-columns: 1.15fr 1fr; gap: 3.5rem; padding-block: 5rem 6rem; } }
+/* Tam ekran tekne fotoğrafı */
+.hero-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 72% 50%; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(5,16,27,.78), rgba(5,16,27,.72)); }
+.hero { min-height: min(86vh, 760px); display: flex; align-items: center; --ink: #f4f8fa; --muted: #d3dee6; --teal: #4fd6e0; --line: rgba(255,255,255,.28); --ghost-bg: rgba(255,255,255,.06); --ghost-hover-bg: rgba(255,255,255,.14); --ghost-hover-border: rgba(255,255,255,.7); color: var(--ink); }
+.hero .wrap { width: 100%; }
+.hero .btn-ghost { color: #f4f8fa; border-color: rgba(255,255,255,.45); }
+@media (min-width: 960px) {
+  .hero::after { background: linear-gradient(90deg, rgba(5,16,27,.9) 0%, rgba(5,16,27,.82) 38%, rgba(5,16,27,.3) 72%, rgba(5,16,27,.05) 100%); }
+  .hero .wrap { padding-block: 6rem 7rem; }
+  .hero .wrap > div { max-width: 40rem; }
+}
 
 /* Kayan şerit */
 .marquee { overflow: hidden; border-block: 1px solid var(--line); background: var(--bg2); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
@@ -302,13 +283,13 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
 <main id="top">
   <section class="hero" id="hero">
-    <canvas id="waves" aria-hidden="true"></canvas>
+    <img class="hero-bg" src="images/hero-yat.webp" srcset="images/hero-yat-900.webp 900w, images/hero-yat.webp 1600w" sizes="100vw" alt="" width="1600" height="686" fetchpriority="high" decoding="async">
     <div class="wrap">
       <div>
         <p class="eyebrow">Mobil marine teknik servis</p>
         <h1 aria-label="Sorunun köküne ineriz.">
           <span class="line" aria-hidden="true"><span class="w">Sorunun</span></span>
-          <span class="line" aria-hidden="true"><span class="w water">köküne</span></span>
+          <span class="line" aria-hidden="true"><span class="w hl">köküne</span></span>
           <span class="line" aria-hidden="true"><span class="w">ineriz.</span></span>
         </h1>
         <p class="lead">Gemi mühendisliği disipliniyle; <strong>deniz motorundan seyir elektroniğine</strong>, arızanın nedenini buluruz, kalıcı çözeriz. Ekip ve ekipman teknenizin olduğu yere gelir.</p>
@@ -318,14 +299,6 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         </div>
       </div>
 
-      <aside class="radar-card" aria-label="Hizmet noktaları">
-        <div class="radar-head mono"><span>TEKNE TARAMASI · ŞEMATİK</span><span class="live"><i></i>TÜRKİYE GENELİ</span></div>
-        <canvas id="radar" role="img" aria-label="Radar görünümünde tekne taraması: seyir, elektrik, akü, motor ve pervane noktaları"></canvas>
-        <div class="radar-foot">
-          <div><b>Tam tarama</b><span>motor, elektrik, seyir</span></div>
-          <div><b>Yerinde servis</b><span>Türkiye geneli</span></div>
-        </div>
-      </aside>
     </div>
   </section>
 
@@ -567,7 +540,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="wordmark" aria-hidden="true">Günhan Marine</div>
 </footer>
 
-<a class="btn btn-primary fab" id="fab" href="https://wa.me/905310291284" target="_blank" rel="noopener">WhatsApp'tan yaz</a>
+<aside aria-label="WhatsApp"><a class="btn btn-primary fab" id="fab" href="https://wa.me/905310291284" target="_blank" rel="noopener">WhatsApp'tan yaz</a></aside>
 
 <script>
 (function () {
@@ -577,162 +550,6 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var TAU = Math.PI * 2;
-
-  /* ---------- Dalga konturları ---------- */
-  var wavesEl = $('#waves'), hero = $('#hero');
-  var W = 0, H = 0, wctx = wavesEl.getContext('2d');
-  var mx = -1, mxs = -1;
-  function sizeWaves() {
-    var r = wavesEl.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = r.width; H = r.height;
-    wavesEl.width = Math.max(1, W * dpr | 0); wavesEl.height = Math.max(1, H * dpr | 0);
-    wctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  function drawWaves(t) {
-    wctx.clearRect(0, 0, W, H);
-    var N = 26, top = H * 0.46, span = H * 0.54;
-    if (mx >= 0) mxs = mxs < 0 ? mx : mxs + (mx - mxs) * 0.12; else mxs = -1;
-    for (var i = 0; i < N; i++) {
-      var k = i / (N - 1);
-      var y0 = top + span * Math.pow(k, 1.6);
-      var amp = 4 + k * 24;
-      wctx.beginPath();
-      for (var x = 0; x <= W + 8; x += 8) {
-        var px = mxs >= 0 ? Math.exp(-Math.pow((x - mxs) / 240, 2)) : 0;
-        var y = y0
-          + Math.sin(x * 0.006 + t * 0.0007 * (0.6 + k) + i * 0.55) * amp
-          + Math.sin(x * 0.013 - t * 0.0011 + i * 0.9) * amp * 0.45
-          + px * Math.sin(x * 0.03 - t * 0.003 + i) * amp * 0.9;
-        if (x === 0) wctx.moveTo(x, y); else wctx.lineTo(x, y);
-      }
-      var last = i === N - 1;
-      wctx.strokeStyle = last ? 'rgba(215,213,33,0.55)' : 'rgba(79,214,224,' + (0.05 + k * 0.34).toFixed(3) + ')';
-      wctx.lineWidth = last ? 1.4 : 1;
-      wctx.stroke();
-    }
-  }
-  if (fine) {
-    hero.addEventListener('pointermove', function (e) { mx = e.clientX - hero.getBoundingClientRect().left; });
-    hero.addEventListener('pointerleave', function () { mx = -1; });
-  }
-
-  /* ---------- Radar ---------- */
-  var radarEl = $('#radar'), rctx = radarEl.getContext('2d'), RS = 0;
-  /* tekne taraması: gövde içindeki sistem noktaları (merkez: tekne) */
-  var cities = [
-    { n: 'SEYİR', x: 0, y: 56, lx: 12, ly: 4, al: 'left' },
-    { n: 'ELEKTRİK', x: -14, y: 26, lx: -12, ly: 4, al: 'right' },
-    { n: 'AKÜ', x: 14, y: 0, lx: 12, ly: 4, al: 'left' },
-    { n: 'MOTOR', x: -14, y: -26, lx: -12, ly: 4, al: 'right' },
-    { n: 'PERVANE', x: 0, y: -54, lx: 12, ly: 4, al: 'left' }
-  ];
-  cities.forEach(function (c) { c.phi = Math.atan2(-c.y, c.x); });
-  function sizeRadar() {
-    var r = radarEl.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
-    RS = r.width;
-    radarEl.width = Math.max(1, RS * dpr | 0); radarEl.height = Math.max(1, r.height * dpr | 0);
-    rctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  function drawRadar(t, still) {
-    var S = RS, c = S / 2, R = S * 0.46, sc = R / 150;
-    rctx.clearRect(0, 0, S, S);
-    // halkalar
-    rctx.lineWidth = 1;
-    for (var i = 1; i <= 5; i++) {
-      rctx.beginPath(); rctx.arc(c, c, R * i / 5, 0, TAU);
-      rctx.strokeStyle = i === 5 ? 'rgba(79,214,224,0.4)' : 'rgba(79,214,224,0.15)'; rctx.stroke();
-    }
-    // eksenler
-    rctx.strokeStyle = 'rgba(79,214,224,0.14)';
-    rctx.beginPath(); rctx.moveTo(c - R, c); rctx.lineTo(c + R, c); rctx.moveTo(c, c - R); rctx.lineTo(c, c + R); rctx.stroke();
-    // derece çentikleri
-    for (var d = 0; d < 360; d += 10) {
-      var a = d * Math.PI / 180, l = d % 30 === 0 ? 9 : 5;
-      rctx.beginPath();
-      rctx.moveTo(c + Math.cos(a) * R, c + Math.sin(a) * R);
-      rctx.lineTo(c + Math.cos(a) * (R + l), c + Math.sin(a) * (R + l));
-      rctx.strokeStyle = 'rgba(160,200,225,0.35)'; rctx.stroke();
-    }
-    // halka etiketleri
-    var fs = Math.max(9, S * 0.025);
-    rctx.font = fs + 'px "JetBrains Mono", monospace';
-    rctx.fillStyle = 'rgba(143,167,182,0.8)'; rctx.textAlign = 'left';
-    rctx.textAlign = 'center'; rctx.fillStyle = 'rgba(79,214,224,0.9)';
-
-    // tekne gövdesi (üstten görünüş, pruva yukarıda)
-    function hp(x, y) { return [c + x * sc, c - y * sc]; }
-    var hb = hp(0, 80), hr1 = hp(34, 44), hr2 = hp(31, -34), hr3 = hp(25, -64), hl3 = hp(-25, -64), hl2 = hp(-31, -34), hl1 = hp(-34, 44);
-    rctx.beginPath(); rctx.moveTo(hb[0], hb[1]);
-    rctx.quadraticCurveTo(hr1[0], hr1[1], hr2[0], hr2[1]); rctx.lineTo(hr3[0], hr3[1]); rctx.lineTo(hl3[0], hl3[1]); rctx.lineTo(hl2[0], hl2[1]);
-    rctx.quadraticCurveTo(hl1[0], hl1[1], hb[0], hb[1]); rctx.closePath();
-    rctx.fillStyle = 'rgba(79,214,224,0.05)'; rctx.fill();
-    rctx.strokeStyle = 'rgba(160,200,225,0.45)'; rctx.lineWidth = 1.2; rctx.stroke();
-    rctx.beginPath(); rctx.moveTo(c, hp(0, 80)[1]); rctx.lineTo(c, hp(0, -64)[1]);
-    rctx.strokeStyle = 'rgba(160,200,225,0.18)'; rctx.setLineDash([3, 4]); rctx.lineWidth = 1; rctx.stroke(); rctx.setLineDash([]);
-
-    // tarama
-    var theta = still ? -0.6 : ((t / 1000) * (TAU / 9)) % TAU;
-    if (rctx.createConicGradient) {
-      var g = rctx.createConicGradient(theta, c, c);
-      g.addColorStop(0, 'rgba(79,214,224,0)');
-      g.addColorStop(0.78, 'rgba(79,214,224,0)');
-      g.addColorStop(1, 'rgba(79,214,224,0.34)');
-      rctx.fillStyle = g;
-      rctx.beginPath(); rctx.arc(c, c, R, 0, TAU); rctx.fill();
-    }
-    rctx.beginPath(); rctx.moveTo(c, c); rctx.lineTo(c + Math.cos(theta) * R, c + Math.sin(theta) * R);
-    rctx.strokeStyle = 'rgba(79,214,224,0.95)'; rctx.lineWidth = 1.5; rctx.stroke();
-
-    // noktalar
-    cities.forEach(function (p) {
-      var px = c + p.x * sc, py = c - p.y * sc;
-      var delta = ((theta - p.phi) % TAU + TAU) % TAU;
-      var b = still ? 0.7 : Math.exp(-delta * 0.9);
-      var glow = 5 + 16 * b;
-      var gr = rctx.createRadialGradient(px, py, 0, px, py, glow);
-      gr.addColorStop(0, 'rgba(215,213,33,' + (0.55 * b + 0.15).toFixed(3) + ')');
-      gr.addColorStop(1, 'rgba(215,213,33,0)');
-      rctx.fillStyle = gr; rctx.beginPath(); rctx.arc(px, py, glow, 0, TAU); rctx.fill();
-      rctx.beginPath(); rctx.arc(px, py, 3.6, 0, TAU); rctx.fillStyle = '#d7d521'; rctx.fill();
-      rctx.beginPath(); rctx.arc(px, py, 7 + 5 * b, 0, TAU);
-      rctx.strokeStyle = 'rgba(215,213,33,' + (0.25 + 0.5 * b).toFixed(3) + ')'; rctx.lineWidth = 1; rctx.stroke();
-      rctx.textAlign = p.al; rctx.fillStyle = 'rgba(234,242,246,' + (0.6 + 0.4 * b).toFixed(3) + ')';
-      rctx.font = '500 ' + fs + 'px "JetBrains Mono", monospace';
-      rctx.fillText(p.n, px + p.lx, py + p.ly);
-    });
-    // merkez: tekne
-    var pulse = still ? 0.5 : (Math.sin(t / 380) + 1) / 2;
-    rctx.beginPath(); rctx.arc(c, c, 6 + pulse * 6, 0, TAU);
-    rctx.strokeStyle = 'rgba(79,214,224,' + (0.7 - pulse * 0.5).toFixed(3) + ')'; rctx.lineWidth = 1.2; rctx.stroke();
-    rctx.beginPath(); rctx.arc(c, c, 4, 0, TAU); rctx.fillStyle = '#4fd6e0'; rctx.fill();
-    rctx.textAlign = 'center'; rctx.fillStyle = '#eaf2f6'; rctx.font = '500 ' + fs + 'px "JetBrains Mono", monospace';
-    rctx.fillText('TEKNE', c, c + 100 * sc);
-  }
-
-  /* ---------- Tek döngü ---------- */
-  var heroVisible = true, raf = 0;
-  function frame(t) {
-    raf = 0;
-    if (heroVisible && !document.hidden) { drawWaves(t); drawRadar(t, false); }
-    if (heroVisible) raf = requestAnimationFrame(frame);
-  }
-  function resizeAll() { sizeWaves(); sizeRadar(); if (reduce) { drawWaves(0); drawRadar(0, true); } }
-  window.addEventListener('resize', resizeAll);
-  function boot() {
-    resizeAll();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (reduce) drawRadar(0, true); });
-    if (!reduce) {
-      raf = requestAnimationFrame(frame);
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (es) {
-          heroVisible = es[0].isIntersecting;
-          if (heroVisible && !raf) raf = requestAnimationFrame(frame);
-        }, { threshold: 0 }).observe(hero);
-      }
-      document.addEventListener('visibilitychange', function () { if (!document.hidden && heroVisible && !raf) raf = requestAnimationFrame(frame); });
-    }
-  }
-  requestAnimationFrame(function () { setTimeout(boot, 0); });
 
   /* ---------- Kaydırma: ilerleme çubuğu, süreç hattı, WhatsApp düğmesi ---------- */
   var progress = $('#progress'), fab = $('#fab'), steps = $('#steps'), rail = $('#rail');

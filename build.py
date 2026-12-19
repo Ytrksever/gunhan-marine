@@ -128,15 +128,10 @@ REPL = [
     ('nav.main a:hover { color: var(--ink); background: rgba(255,255,255,.06); }', 'nav.main a:hover { color: var(--ink); background: var(--hover); }'),
     ('.btn-ghost { background: rgba(255,255,255,.03);', '.btn-ghost { background: var(--ghost-bg);'),
     ('.btn-ghost:hover { border-color: rgba(234,242,246,.55); background: rgba(255,255,255,.07); }', '.btn-ghost:hover { border-color: var(--ghost-hover-border); background: var(--ghost-hover-bg); }'),
-    ('rgba(79,214,224,.2), transparent 62%),\n    radial-gradient(700px 500px at -5% 105%, rgba(215,213,33,.07), transparent 60%)', 'var(--glow-t1), transparent 62%),\n    radial-gradient(700px 500px at -5% 105%, var(--glow-y1), transparent 60%)'),
-    ('linear-gradient(90deg, #4fd6e0, #d7d521, #4fd6e0)', 'linear-gradient(90deg, var(--w1), var(--w2), var(--w1))'),
-    ('background: linear-gradient(180deg, rgba(13,33,51,.78), rgba(7,19,31,.72));', 'background: linear-gradient(180deg, var(--card-a), var(--card-b));'),
-    ('box-shadow: 0 30px 80px -30px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.06);', 'box-shadow: 0 30px 80px -30px var(--shadow), inset 0 1px 0 var(--inset);'),
-    ('.radar-foot div { padding: .8rem 1.1rem; border-left: 1px solid var(--line); min-width: 0; }\n.radar-foot div:first-child { border-left: 0; }', '.radar-foot div { padding: .8rem 1.1rem; border-inline-start: 1px solid var(--line); min-width: 0; }\n.radar-foot div:first-child { border-inline-start: 0; }'),
+    ('rgba(79,214,224,.2), transparent 62%); opacity: 0; transition: opacity 260ms', 'var(--tile-glow), transparent 62%); opacity: 0; transition: opacity 260ms'),
     ('padding: 1.05rem 0 1.05rem 1.75rem;', 'padding: 1.05rem 0; padding-inline-start: 1.75rem;'),
     ('.stat { border-bottom: 0; border-left: 1px solid var(--line); padding: .5rem 0 .5rem 2rem; grid-template-columns: 1fr; }\n  .stat:first-child { border-left: 0; padding-left: 0; }', '.stat { border-bottom: 0; border-inline-start: 1px solid var(--line); padding: .5rem 0; padding-inline-start: 2rem; grid-template-columns: 1fr; }\n  .stat:first-child { border-inline-start: 0; padding-inline-start: 0; }'),
     ('background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,0) 60%), var(--surface);\n  transition: border-color 220ms', 'background: linear-gradient(180deg, var(--sheen), transparent 60%), var(--surface);\n  transition: border-color 220ms'),
-    ('rgba(79,214,224,.2), transparent 62%); opacity: 0; transition: opacity 260ms', 'var(--tile-glow), transparent 62%); opacity: 0; transition: opacity 260ms'),
     ('.tile:hover { border-color: rgba(79,214,224,.42);', '.tile:hover { border-color: var(--tile-hover-border);'),
     ('border: 1px solid var(--line); background: rgba(79,214,224,.08); color: var(--teal); }', 'border: 1px solid var(--line); background: var(--teal-soft); color: var(--teal); }'),
     ('color: var(--accent); border: 1px solid rgba(215,213,33,.4); padding: .3rem .6rem;', 'color: var(--accent-text); border: 1px solid var(--badge-border); padding: .3rem .6rem;'),
@@ -360,7 +355,6 @@ h1, h2, h3 { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
   .lang::after { inset-inline-end: .6rem; }
   .brand-logo { height: 28px; width: auto; }
 }
-.hero h1 .water { padding-right: .1em; margin-right: -.1em; padding-left: .02em; }
 html[lang="ar"] .hero h1 { line-height: 1.12; font-size: clamp(3rem, 10vw, 5.6rem); }
 html[lang="ar"] .hero h1 .line { padding-bottom: .22em; margin-bottom: -.12em; }
 html[lang="ar"] .wordmark, html[lang="ar"] .region b, html[lang="ar"] .stat b { line-height: 1.1; }
@@ -702,33 +696,13 @@ index = index.replace('<section class="sec" id="sss">', blog_teaser + '<section 
 js = index_js
 js = js.replace("  var TAU = Math.PI * 2;\n", """  var TAU = Math.PI * 2;
   var T = function (s) { return window.GM ? window.GM.t(s) : s; };
-  var P = {};
-  var FF = function () { return document.documentElement.lang === 'ar' ? '"IBM Plex Sans Arabic", sans-serif' : '"JetBrains Mono", monospace'; };
-  function readPal() {
-    var cs = getComputedStyle(document.documentElement);
-    ['teal', 'yel', 'ink', 'muted', 'tick'].forEach(function (k) { P[k] = cs.getPropertyValue('--c-' + k).trim(); });
-  }
-  readPal();
-  function redrawStatic() { if (reduce) { drawWaves(0); drawRadar(0, true); } }
-  window.addEventListener('gm-theme', function () { readPal(); redrawStatic(); });
-  window.addEventListener('gm-lang', redrawStatic);
 """, 1)
-for lit, key in [("'rgba(79,214,224,", 'teal'), ("'rgba(215,213,33,", 'yel'), ("'rgba(160,200,225,", 'tick'), ("'rgba(143,167,182,", 'muted'), ("'rgba(234,242,246,", 'ink')]:
-    assert lit in js, lit
-    js = js.replace(lit, "'rgba(' + P.%s + ',"  % key)
-for lit, key in [("'#d7d521'", 'yel'), ("'#4fd6e0'", 'teal'), ("'#eaf2f6'", 'ink')]:
-    assert lit in js, lit
-    js = js.replace(lit, "'rgb(' + P.%s + ')'" % key)
-js = js.replace('px "JetBrains Mono", monospace\'', "px ' + FF()")
-for a, b in [("rctx.fillText(p.n, px + p.lx, py + p.ly);", "rctx.fillText(T(p.n), px + p.lx, py + p.ly);"),
-             ("rctx.fillText('TEKNE', c, c + 100 * sc);", "rctx.fillText(T('TEKNE'), c, c + 100 * sc);"),
-             ("say('Metin seçildi, kopyalamak için basılı tutun.');", "say(T('Metin seçildi, kopyalamak için basılı tutun.'));"),
+for a, b in [("say('Metin seçildi, kopyalamak için basılı tutun.');", "say(T('Metin seçildi, kopyalamak için basılı tutun.'));"),
              ("copy(build(), out, 'Mesaj kopyalandı.')", "copy(build(), out, T('Mesaj kopyalandı.'))"),
              ("copy(el.textContent, el, 'Kopyalandı: ' + el.textContent)", "copy(el.textContent, el, T('Kopyalandı:') + ' ' + el.textContent)"),
              ("  build();\n})();", "  window.addEventListener('gm-lang', function () { status.textContent = ''; });\n  build();\n})();")]:
     assert a in js, a
     js = js.replace(a, b, 1)
-assert js.count("'rgba(' + P.") >= 10
 js = patch_form(js)
 
 SKIP = '<a class="skip" href="#top">İçeriğe geç</a>'
@@ -830,6 +804,7 @@ open(OUT + '/index.html', 'w', encoding='utf-8').write(assemble_index())
 talep = re.search(r'<section class="sec talep" id="talep">.*?</section>', index, re.S).group(0)
 footer = re.search(r'<footer>.*?</footer>', index, re.S).group(0)
 fab = re.search(r'<a class="btn btn-primary fab".*?</a>', index, re.S).group(0)
+fab = '<aside aria-label="WhatsApp">' + fab + '</aside>'
 
 HEAD = ('<!doctype html><html lang="tr"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
